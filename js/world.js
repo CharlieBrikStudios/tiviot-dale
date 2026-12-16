@@ -3,8 +3,8 @@
 // Terrain heights are estimates relative to Charter House's ground floor (61.77 m AOD).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CG_PAVE, HV_PAVE } from './data.js?v=1797440624';
-import { buildShopfronts } from './shopfronts.js?v=1797440624';
+import { CG_PAVE, HV_PAVE } from './data.js?v=1797454951';
+import { buildShopfronts } from './shopfronts.js?v=1797454951';
 
 // ------------------------------------------------------------------ terrain
 let TER = null, TH = null, TH_RAW = null;
@@ -704,7 +704,7 @@ export function buildWorld(W, M, base, forest, opts = {}) {
         const tri = Y(b) + Y(d) <= Y(a) + Y(c) ? [a, b, d, b, c, d] : [a, b, c, a, c, d]; for (const q of tri) ix.setX(k++, q); }
       ix.needsUpdate = true; }
     g.computeVertexNormals();
-    const splat = tex(base + (opts.splat || 'world_splat.png?v=1797440624'), { srgb: false, wrap: false });
+    const splat = tex(base + (opts.splat || 'world_splat.png?v=1797454951'), { srgb: false, wrap: false });
     splat.flipY = true;
     const mat = new THREE.MeshStandardMaterial({ map: M.paving.map, normalMap: M.paving.normalMap, roughness: 0.92, color: '#e6e0d8' });
     mat.onBeforeCompile = (sh) => {
@@ -727,10 +727,10 @@ float nEdge = texture2D(tGrass, vWp.xz / 3.1).g - 0.5;   // crisp, slightly ragg
 float wA = smoothstep(0.32, 0.68, S.g + nEdge * 0.08), wG = smoothstep(0.3, 0.7, S.r + nEdge * 0.3);
 diffuseColor.rgb = mix(diffuseColor.rgb, asph, wA);
 diffuseColor.rgb = mix(diffuseColor.rgb, grs, wG);
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.17, 0.18), S.b);
+diffuseColor.rgb = mix(diffuseColor.rgb, ${opts.waterDull ? 'vec3(0.075, 0.095, 0.085)' : 'vec3(0.13, 0.17, 0.18)'}, S.b);
 diffuseColor.rgb *= mix(0.62, 1.0, S.a);
 gWet = S.b;`)
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.07, gWet);');
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, ' + (opts.waterDull ? '0.32' : '0.07') + ', gWet);');
     };
     const mesh = new THREE.Mesh(g, mat); mesh.receiveShadow = true; mesh.name = 'terrain'; group.add(mesh);
   }
@@ -748,7 +748,7 @@ gWet = S.b;`)
   const worldUV = (g, sc) => { const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / sc; uv[i * 2 + 1] = p.getZ(i) / sc; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g; };
   if (roofsFlat.length) {
     const g = worldUV(mergeGeometries(roofsFlat.map(x => { x = x.index ? x.toNonIndexed() : x; if (!x.attributes.color) x.setAttribute('color', new THREE.BufferAttribute(new Float32Array(x.attributes.position.count * 3).fill(0.75), 3)); return x; }), false), 8);
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: feltTexture(), vertexColors: true, roughness: 0.93 })); m.receiveShadow = true; m.castShadow = true; m.name = 'town_roofs'; group.add(m);
+    const m = new THREE.Mesh(opts.slateTops ? worldUV(g, 2.6) : g, opts.slateTops ? (M._slateTop ||= (() => { const t = M.cSlate.clone(); t.color = t.color.clone().multiplyScalar(0.62); return t; })()) : new THREE.MeshStandardMaterial({ map: feltTexture(), vertexColors: true, roughness: 0.93 })); m.receiveShadow = true; m.castShadow = true; m.name = 'town_roofs'; group.add(m);   // slateTops: the flat roofs too (Tiviot Dale)
   }
   if (roofsLead.length) {
     // the flat tops of the hipped roofs in a grey roofing felt with its grain, not plain slate-grey (Charlie, 27 Nov round 10: "add a
