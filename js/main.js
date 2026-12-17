@@ -9,34 +9,35 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { UNITS, FLOORS, STATUS, SITE, INTERIORS, SUN, fmtGBP, sqm, FLOOR_H, IS_PH, START_AREA, IS_OSL, IS_UBL, IS_TVD, PLANF } from './site.js?v=1797454951';
-import { buildTVD } from './tvdbuild.js?v=1797454951';
-import { TVD_LEVELS } from './tvd_data.js?v=1797454951';
-import { buildUBL } from './ublbuild.js?v=1797454951';
-import { buildUBLFitout } from './ublfit.js?v=1797454951';
-import { UBL_LEVELS } from './ubl_data.js?v=1797454951';
-import { buildPrintHouse, buildSeatonSign, buildSeatonHouse } from './printhouse.js?v=1797454951';
-import { buildPHStreets, buildPHExtras, setBackFromStreet, trimToCorners, snapToKerbs } from './phstreets.js?v=1797454951';
-import { buildOSL } from './oslbuild.js?v=1797454951';
-import { buildOSLFitout } from './oslfit.js?v=1797454951';
-import { makeMaterials, CUT, setAniso, tex } from './materials.js?v=1797454951';
-import { buildCharterHouse, buildFloorPlates } from './building.js?v=1797454951';
-import { buildContext, buildCourtyard, groundY, buildBreweryFront, buildCars, buildBrickWalls, buildParkingLots } from './context.js?v=1797454951';
-import { setTerrain, setMid, buildWorld, obb, groundAt, groundAtRaw, townUniforms, setGroundHole, insetPoly, wellingtonFar, WELL_FAR } from './world.js?v=1797454951';
-import { buildFar, hazeUniforms } from './far.js?v=1797454951';
-import { buildRailway } from './railway.js?v=1797454951';
-import { buildExchange, EXCHANGE_IDS } from './exchange.js?v=1797454951';
+import { UNITS, FLOORS, STATUS, SITE, INTERIORS, SUN, fmtGBP, sqm, FLOOR_H, IS_PH, START_AREA, IS_OSL, IS_UBL, IS_TVD, PLANF } from './site.js?v=1797503854';
+import { buildTVD } from './tvdbuild.js?v=1797503854';
+import { TVD_LEVELS } from './tvd_data.js?v=1797503854';
+import { TVD_HEIGHTS } from './tvd_heights.js?v=1797503854';
+import { buildUBL } from './ublbuild.js?v=1797503854';
+import { buildUBLFitout } from './ublfit.js?v=1797503854';
+import { UBL_LEVELS } from './ubl_data.js?v=1797503854';
+import { buildPrintHouse, buildSeatonSign, buildSeatonHouse } from './printhouse.js?v=1797503854';
+import { buildPHStreets, buildPHExtras, setBackFromStreet, trimToCorners, snapToKerbs } from './phstreets.js?v=1797503854';
+import { buildOSL } from './oslbuild.js?v=1797503854';
+import { buildOSLFitout } from './oslfit.js?v=1797503854';
+import { makeMaterials, CUT, setAniso, tex } from './materials.js?v=1797503854';
+import { buildCharterHouse, buildFloorPlates } from './building.js?v=1797503854';
+import { buildContext, buildCourtyard, groundY, buildBreweryFront, buildCars, buildBrickWalls, buildParkingLots } from './context.js?v=1797503854';
+import { setTerrain, setMid, buildWorld, obb, groundAt, groundAtRaw, townUniforms, setGroundHole, insetPoly, wellingtonFar, WELL_FAR } from './world.js?v=1797503854';
+import { buildFar, hazeUniforms } from './far.js?v=1797503854';
+import { buildRailway } from './railway.js?v=1797503854';
+import { buildExchange, EXCHANGE_IDS } from './exchange.js?v=1797503854';
 const TOUR_WORLD = new URLSearchParams(location.search).get('world') === 'tour';   // the wide world for the Stockport tour renders
-import { Forest, windUniforms } from './trees.js?v=1797454951';
-import { Interior } from './interior.js?v=1797454951';
-import { buildFurniture, LAYOUTS, furnitureMaterials } from './furniture.js?v=1797454951';
-import { buildPHFitout } from './phfit.js?v=1797454951';
-import { PH_PLAN, phSide } from './ph_data.js?v=1797454951';
-import { walkMaterials, buildApartment, Walker } from './walk.js?v=1797454951';
-import { landmarkMaterials, buildStMarys, buildMarketHallOSM, buildStJoseph } from './landmarks.js?v=1797454951';
-import { createTour } from './tour.js?v=1797454951';
-import { buildCrowd } from './crowd.js?v=1797454951';
-import { pitch as chPitch, phPitch, PICKS as CH_PICKS, PH_PICKS, PROOF, RESERVE, CHARLIE, AREA_CARDS as ALL_CARDS, REGEN, AREA_HEADLINE, rentFor, oslPitch, OSL_PICKS, OSL_PROOF, ublPitch, UBL_PICKS, UBL_PROOF, tvdPitch, TVD_PICKS, TVD_PROOF } from './sales.js?v=1797454951';
+import { Forest, windUniforms } from './trees.js?v=1797503854';
+import { Interior } from './interior.js?v=1797503854';
+import { buildFurniture, LAYOUTS, furnitureMaterials } from './furniture.js?v=1797503854';
+import { buildPHFitout } from './phfit.js?v=1797503854';
+import { PH_PLAN, phSide } from './ph_data.js?v=1797503854';
+import { walkMaterials, buildApartment, Walker } from './walk.js?v=1797503854';
+import { landmarkMaterials, buildStMarys, buildMarketHallOSM, buildStJoseph } from './landmarks.js?v=1797503854';
+import { createTour } from './tour.js?v=1797503854';
+import { buildCrowd } from './crowd.js?v=1797503854';
+import { pitch as chPitch, phPitch, PICKS as CH_PICKS, PH_PICKS, PROOF, RESERVE, CHARLIE, AREA_CARDS as ALL_CARDS, REGEN, AREA_HEADLINE, rentFor, oslPitch, OSL_PICKS, OSL_PROOF, ublPitch, UBL_PICKS, UBL_PROOF, tvdPitch, TVD_PICKS, TVD_PROOF } from './sales.js?v=1797503854';
 const pitch = IS_TVD ? tvdPitch : IS_UBL ? ublPitch : IS_OSL ? oslPitch : IS_PH ? phPitch : chPitch, PICKS = IS_TVD ? TVD_PICKS : IS_UBL ? UBL_PICKS : IS_OSL ? OSL_PICKS : IS_PH ? PH_PICKS : CH_PICKS;
 const RK = IS_TVD ? 'tvd' : IS_UBL ? 'ubl' : IS_OSL ? 'osl' : IS_PH;   // which site's rents
 const PROOFS = IS_TVD ? TVD_PROOF : IS_UBL ? UBL_PROOF : IS_OSL ? OSL_PROOF : PROOF;
@@ -286,7 +287,7 @@ const CHURCHGATE = [[-145, -11.5], [-121, -8.9], [-104, -7.5], [-85, -6.8], [-62
 const roadZ = (x) => { for (let i = 0; i < CHURCHGATE.length - 1; i++) { const a = CHURCHGATE[i], b = CHURCHGATE[i + 1]; if (x >= a[0] && x <= b[0]) return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return null; };
 async function build() {
   if (IS_OSL) return buildOSLScene();
-  const [wallsJson, W, F, RJT] = await Promise.all([fetch(BASE + 'plans/walls.json').then(r => r.json()), fetch(BASE + (TOUR_WORLD ? 'tour/world_tour.json' : 'world.json?v=1797454951')).then(r => r.json()), fetch(BASE + 'far.json').then(r => r.json()), fetch(BASE + 'roads.json').then(r => r.json()).catch(() => null)]);
+  const [wallsJson, W, F, RJT] = await Promise.all([fetch(BASE + 'plans/walls.json').then(r => r.json()), fetch(BASE + (TOUR_WORLD ? 'tour/world_tour.json' : 'world.json?v=1797503854')).then(r => r.json()), fetch(BASE + 'far.json').then(r => r.json()), fetch(BASE + 'roads.json').then(r => r.json()).catch(() => null)]);
   setTerrain(W.terrain, false, RJT && RJT.roads); setMid(F.mid); wallsData = wallsJson;
   W.bld.push(...(F.bld || []).filter(b => !TOUR_WORLD || ![561905, 561914, 561919].includes(b.id)));   // tour: the station is built by railway.js
   const exchangeBld = TOUR_WORLD ? W.bld.filter(b => EXCHANGE_IDS.includes(b.id)) : [];
@@ -325,6 +326,8 @@ async function build() {
   if (IS_TVD) {
     // Tiviot Dale is the building on sale: the Beds & Sofa Centre on its corner comes out of the town, Charter House stays as another Brik site
     const i = W.bld.findIndex(b => b.id === 693072); if (i >= 0) W.bld.splice(i, 1);
+    // neighbour heights from the EA LiDAR (OSM only had defaults of 9.4 / 6.3 m; Charlie, 17 Dec: "try the lidar again")
+    for (const b of W.bld) if (TVD_HEIGHTS[b.id] != null) { b.h = TVD_HEIGHTS[b.id]; b.brick = true; }   // brick, not random white render (the CGI shows brick all round)
     const other = CH; other.group.getObjectByName('pick') && (other.group.getObjectByName('pick').visible = false);
     CH = buildTVD(M, { groundAt, forest, base: BASE }); CH.other = other; scene.add(CH.group);
     setGroundHole(CH.siteWorld);
@@ -2265,7 +2268,9 @@ function updateLabels() {
   const showLM = (S.mode === 'explore' && !flight) || S.mode === 'view' || (S.mode === 'tour' && !panoOn);
   // sales cards only from the overview distance: up close (street, garden) they would float through the buildings
   const cardsOK = S.area || S.mode === 'view' || (camera.position.distanceTo(controls.target) > 30 && camera.position.y - SY() > 12);
-  if (!occluders) { occluders = []; CH.group.traverse(o => { if (o.isMesh && /brick|slate/.test(o.name) && !/brickLow/.test(o.name)) occluders.push(o); }); if (contextGroup) contextGroup.traverse(o => { if (o.isMesh && /ctx_(cBrick|cSlate|shed)/.test(o.name)) occluders.push(o); }); }
+  if (!occluders) { occluders = []; CH.group.traverse(o => { if (o.isMesh && /brick|slate/.test(o.name) && !/brickLow/.test(o.name)) occluders.push(o); }); if (contextGroup) contextGroup.traverse(o => { if (o.isMesh && /ctx_(cBrick|cSlate|shed)/.test(o.name)) occluders.push(o); });
+    // Tiviot Dale: the street names hide behind the town too (from the air they sat on the roofs in front; 17 Dec QA)
+    if (IS_TVD && worldGroup) worldGroup.traverse(o => { if (o.isMesh && /^town_(walls|roofs|roofSlate|roofLead)$/.test(o.name)) occluders.push(o); }); }
   if (performance.now() - occT > 350) {
     occT = performance.now();
     for (const l of lmEls) {
@@ -2529,6 +2534,9 @@ const eyeAt = (x, z, h = 1.65) => V3(x, groundAt(x, z) + h, z);
 let SPOTS = [], spotPins = [], clayForTour = false;
 let PANO_INDEX = [];   // photoreal panoramas present in assets/pano (index.json, written when they are rendered)
 const T = { spot: -1, prev: null, door: null };
+// 17 Dec: checked against the LiDAR heights and the town footprints: the old corner spots stood inside the buildings across the
+// junction, and the Percy Street drone spot inside Barclays' roof. Moved to open ground or above the roofs; each one checked by
+// two-sided rays to both fronts and the corner
 const INNER360 = ['courtyard', 'walkway', 'garden', 'garden2', 'walk1', 'walktop', 'tentrance'];   // 360s inside the site keep the natural lens; street 360s open at 110 deg (Charlie, 16 Dec)
 function buildSpots() {
   if (IS_TVD) {
@@ -2536,13 +2544,13 @@ function buildSpots() {
     // House and Charter House, 16 Dec), for the 3D tour and the 8K street 360s. CH.local(u, y, v): u along Tiviot Dale (south), v into the site
     const L = (u, y, v) => CH.local(u, y, v), E = (u, v) => { const p = CH.local(u, 0, v); p.y = groundAt(p.x, p.z) + 1.65; return p; };
     SPOTS = [
-      { id: 'tcorner', name: 'The corner', at: E(42, -19), look: L(17, 8, 4), note: 'Across the junction from the rounded brick corner of Tiviot Dale and Percy Street: the view in the CGI.' },
+      { id: 'tcorner', name: 'The corner', at: E(20, -16), look: L(18, 7, 1), note: 'Up the street from the junction, looking back at the rounded brick corner of Tiviot Dale and Percy Street.' },
       { id: 'tiviot', name: 'Tiviot Dale', at: E(-12, -5.7), look: L(12, 7, 0), note: 'Up Tiviot Dale to the corner: the residents’ entrance and the five tall arches.' },
       { id: 'tentrance', name: 'The entrance', at: E(1.5, -8.5), look: L(1.5, 2, 0), note: 'The residents’ entrance at the north end of Tiviot Dale.' },
       { id: 'percy', name: 'Percy Street', at: E(16.5, 27.6), look: L(18, 8, 2), note: 'Down Percy Street to the corner, past the shop arches.' },
-      { id: 'tcornerup', name: 'The corner, from above', at: L(40, 10, -20), look: L(16, 6, 4), note: 'About 10 m up across the junction: both street fronts and the rounded corner.', glide: false },
-      { id: 'tiviotup', name: 'Above Tiviot Dale', at: L(6, 12, -17), look: L(8, 7, 3), note: 'About 12 m up across Tiviot Dale: the whole Tiviot Dale front.', glide: false },
-      { id: 'percyup', name: 'Above Percy Street', at: L(36, 14, 15), look: L(15, 7, 10), note: 'About 12 m up across Percy Street: the whole Percy Street front.', glide: false },
+      { id: 'tcornerup', name: 'The corner, from above', at: L(24, 10.6, -12), look: L(16, 6, 4), note: 'About 12 m up over the junction: both street fronts and the rounded corner.', glide: false },
+      { id: 'tiviotup', name: 'Above Tiviot Dale', at: L(6, 15.1, -17), look: L(8, 7, 3), note: 'About 16 m up across Tiviot Dale, over the roofs opposite: the whole Tiviot Dale front.', glide: false },
+      { id: 'percyup', name: 'Above Percy Street', at: L(32, 12.5, 2), look: L(15, 7, 10), note: 'About 14 m up off the end of Percy Street: the whole Percy Street front.', glide: false },
       { id: 'northup', name: 'The back, from the air', at: L(-12, 14, 18), look: L(7, 7, 11), note: 'About 14 m up behind the building: the north and east walls and the sedum roof.', glide: false },
       { id: 'tvdhigh', name: 'High above Tiviot Dale', at: L(46, 30, -30), look: L(10, 4, 10), note: 'About 30 m up: Tiviot Dale, the Mersey, Merseyway and the town round them.', glide: false },
     ];
@@ -2603,7 +2611,7 @@ function buildSpots() {
   // the street spots with a photoreal 360 get a picture (assets/spots/<id>.jpg, from spot_thumbs.py) in the strip on the landing view
   // and on their chip in the walk-around
   const THUMBS = ['corner', 'park', 'arch', 'courtyard', 'walkway', 'harvey', 'brewery', 'church', 'market', 'junction', 'stjoseph', 'carpark', 'drone', 'wellup', 'fletchup', 'phhigh', 'cornerup', 'parkup', 'reardrone', 'harveyup', 'chhigh'];   // (smg: its 360 needs re-rendering first)
-  const thumb = (sp) => sp.pano && THUMBS.includes(sp.id) ? `assets/spots/${sp.id}.jpg?v=1797454951` : null;
+  const thumb = (sp) => sp.pano && THUMBS.includes(sp.id) ? `assets/spots/${sp.id}.jpg?v=1797503854` : null;
   // the strip lists the street and courtyard 360s only: a home's rooms are reached from its own room buttons, never another
   // home's (Charlie, 19 Nov: "you'd never jump into another apartment's living room on a call")
   $('#t-spots').innerHTML = SPOTS.map((sp, i) => sp.plot != null ? '' : `<button data-spot="${i}" aria-pressed="false">${thumb(sp) ? `<img src="${thumb(sp)}" alt="" loading="lazy">` : '<i></i>'}${sp.name}</button>`).join('');
@@ -3045,7 +3053,7 @@ function loop() {
     await build();
     placeLandmarks();
     fixNormals(scene);
-    try { const j = await fetch(BASE + 'pano/index.json?v=1797454951').then(r => r.ok ? r.json() : []); PANO_INDEX = (j || []).filter(p => !!p.type === true && (IS_TVD ? p.site === 'tvd' : IS_UBL ? p.site === 'ubl' : IS_OSL ? p.site === 'osl' : IS_PH ? p.site === 'ph' : p.site !== 'ph' && p.site !== 'osl' && p.site !== 'ubl')); } catch (e) { PANO_INDEX = []; }
+    try { const j = await fetch(BASE + 'pano/index.json?v=1797503854').then(r => r.ok ? r.json() : []); PANO_INDEX = (j || []).filter(p => !!p.type === true && (IS_TVD ? p.site === 'tvd' : IS_UBL ? p.site === 'ubl' : IS_OSL ? p.site === 'osl' : IS_PH ? p.site === 'ph' : p.site !== 'ph' && p.site !== 'osl' && p.site !== 'ubl')); } catch (e) { PANO_INDEX = []; }
     buildSpots();
   } catch (e) { console.error(e); lmsg.textContent = 'Something went wrong loading the model. Please refresh.'; return; }
   applyTOD('day');
@@ -3142,4 +3150,4 @@ if (EDITION === 'ch' || EDITION === 'ph' || IS_OSL || IS_UBL || IS_TVD) {   // O
 }
 // call mode: live on the Charter House link from 18 Nov 2026 (Charlie), started from the phone button by Home; ?call and /call still load it
 // on the other editions. A failure there never touches the rest of the page.
-if (EDITION === 'ch' || /[?&]call\b/.test(location.search) || /\/call\/?$/.test(location.pathname)) import('./callmode.js?v=1797454951').then((m) => m.init(window.__CH)).catch((e) => console.warn('call mode', e));
+if (EDITION === 'ch' || /[?&]call\b/.test(location.search) || /\/call\/?$/.test(location.pathname)) import('./callmode.js?v=1797503854').then((m) => m.init(window.__CH)).catch((e) => console.warn('call mode', e));

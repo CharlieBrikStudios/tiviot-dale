@@ -2,7 +2,7 @@
 // facts behind them (Brik investment case deck, Salesforce, Stockport Council, Historic England listings).
 // Everything here is shown to buyers, so every number has a source in the comment beside it.
 
-import { TVD_PITCH } from './tvd_data.js?v=1797454951';
+import { TVD_PITCH } from './tvd_data.js?v=1797503854';
 export const CHARLIE = {
   name: 'Charlie Baxter',
   role: 'Co-founder and Sales Director, Brik Studios',
