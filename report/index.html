@@ -426,9 +426,7 @@ section{position:relative}
         <table class="ess" style="margin-top:10px">
           <tr><td>Homes</td><td>29 apartments: 27 one-bed, 2 two-bed</td></tr>
           <tr><td>Building</td><td>Six storeys, two shops on the ground floor</td></tr>
-          <tr><td>Prices</td><td>One-bed from £187,500</td></tr>
           <tr><td>Rent forecast</td><td>£1,250 pcm one-bed, £1,500 pcm two-bed</td></tr>
-          <tr><td>Gross yield</td><td>7.4% to 8.0% on the one-beds</td></tr>
           <tr><td>Developer</td><td>21 Living</td></tr>
           <tr><td>Architect</td><td>Ollier Smurthwaite Architects</td></tr>
           <tr><td>Planning</td><td>Approved, DC/093405</td></tr>
@@ -438,7 +436,7 @@ section{position:relative}
           <tr><td>Service charge</td><td>Est. £2.50 per sq ft per year</td></tr>
           <tr><td>Reservation</td><td>£3,000, then 20% on exchange</td></tr>
         </table>
-        <p class="note" style="margin-top:10px">*Expected terms, to be confirmed in the contract pack. Prices and rents are BRIK pre-launch figures and may change.</p>
+        <p style="margin-top:14px;font-weight:600;color:var(--ink)">Example one bed: £192,500, rent forecast £1,250 pcm, 7.8% gross yield. <a href="#returns">See the numbers</a></p><p class="note" style="margin-top:6px">*Expected terms, to be confirmed in the contract pack. Rents and returns are estimates.</p>
       </div>
     </div>
 
@@ -498,9 +496,9 @@ section{position:relative}
           <tr><td>One-bed apartments</td><td>388 to 404 sq ft</td></tr>
           <tr><td>Two-bed apartments (fifth floor)</td><td>594 and 660 sq ft</td></tr>
           <tr><td>Layout</td><td>Open-plan kitchen and living, bedroom, shower room</td></tr>
-          <tr><td>Our example</td><td>One bed of 396 sq ft at £192,500</td></tr>
+          <tr><td>In the numbers</td><td>Our returns use an example one bed of 396 sq ft at £192,500</td></tr>
         </table>
-        <p class="note" style="margin-top:10px">Sizes are from the BRIK price list (October 2026) and are approximate.</p>
+        <p class="note" style="margin-top:10px">Sizes are approximate and vary by apartment.</p>
         <a class="btn" data-book style="margin-top:12px">See every layout on a 3D tour</a>
       </div>
     </div>
@@ -761,12 +759,11 @@ section{position:relative}
   <div class="wrap chap" style="border:0">
     <div class="board"><div class="flap"><span>0</span><span>7</span></div>
       <div class="dest"><div class="k" style="color:var(--sage)">Chapter 07 <em>· boarding</em></div><h2>Choose yours</h2></div></div>
-    <p>Pre-launch prices, floor by floor. We go round them together on a 3D video tour.</p>
+    <p>Live on a video call, on our 3D model of the finished building.</p>
   </div>
   <div class="wrap" style="padding-bottom:70px">
-    <p class="note swipe" style="display:none;margin:0 0 6px;color:#F2C46B">Swipe the board sideways to see every apartment →</p><div class="board-wrap"><table class="board-t" id="pboard"></table></div>
-    <p class="note" style="margin-top:10px">BRIK pre-launch price list, October 2026. Prices are per apartment, subject to availability and may change. Sizes are approximate. Gross yield on £1,250 pcm (one-bed) and £1,500 pcm (two-bed).</p>
-    <div class="split" style="margin-top:44px">
+    <div class="cardc" style="background:var(--slate2);border-radius:0 0 18px 0;padding:18px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="k" style="color:#F2C46B">Private pre-launch</span><span>You're early. Tiviot Dale isn't on the open market yet.</span></div>
+    <div class="split" style="margin-top:34px">
       <div class="ph" style="aspect-ratio:760/326;border-radius:0 0 0 var(--curve)"><img src="assets/img/arches.webp" alt="The arched shopfronts, CGI detail" loading="lazy"><div class="cap">The arches on Tiviot Dale<small>CGI detail</small></div></div>
       <div>
         <div class="k">3D virtual tour · 30 minutes on Teams</div>
@@ -789,7 +786,7 @@ section{position:relative}
     <div class="reason sl">
       <div class="num">07<small>OF 7</small></div>
       <div><h3>Twenty-nine homes. Secure yours early.</h3>
-        <p>We release Tiviot Dale a few apartments at a time, at pre-launch prices that step up with each release. The earliest buyers get the best choice and the best price.</p>
+        <p>We release Tiviot Dale a few apartments at a time, and the best ones always go first. It isn't on the open market yet.</p>
         <p style="margin-top:10px">First, we choose your apartment together on a short 3D video tour. Then £3,000 takes it off the market: £2,500 is your reservation deposit and counts towards your 20% deposit, and £500 is BRIK Studios' admin fee.</p></div>
     </div>
     <div class="k" style="margin-bottom:12px">The process</div>
@@ -923,12 +920,6 @@ section{position:relative}
 /* ===================== DATA ===================== */
 const PHONE="447353164480";
 const BOOK_MSG="Hi Charlie, I'd like to book a 3D virtual tour of Tiviot Dale.";
-// BRIK price map, 7 Oct 2026 (Tiviot Dale Price Map). Plot, floor, type, beds, sq ft, price
-const UNITS=[[1,1,"1D",1,388,187500],[2,1,"1E",1,391,190000],[3,1,"1F",1,396,190500],[4,1,"1A",1,400,187500],[5,1,"1B",1,396,192500],[6,1,"1C",1,404,193500],
-[7,2,"1D",1,388,189500],[8,2,"1E",1,391,192000],[9,2,"1F",1,396,192500],[10,2,"1A",1,400,189500],[11,2,"1B",1,396,194500],[12,2,"1C",1,404,195500],
-[13,3,"1D",1,388,191500],[14,3,"1E",1,391,194000],[15,3,"1F",1,396,194500],[16,3,"1A",1,400,191500],[17,3,"1B",1,396,196500],[18,3,"1C",1,404,197500],
-[19,4,"1D",1,388,193500],[20,4,"1E",1,391,196000],[21,4,"1F",1,396,196500],[22,4,"1A",1,400,193500],[23,4,"1B",1,396,198500],[24,4,"1C",1,404,199500],
-[25,5,"1A",1,400,200500],[26,5,"2A",2,594,283000],[27,5,"2B",2,660,312000],[28,5,"1E",1,391,203000],[29,5,"1F",1,396,203500]];
 const EX={plot:9,price:192500,sqft:396,rent:1250}; // example one bed
 const A={ltv:.75,rate:.04,sc:2.5,mgmt:.10,reserve:2500,admin:500,legal:1900,legalEx:1200,topup:.05,uplift:1.03,growth:.05,rentGrowth:.04};
 const fmt=n=>"£"+Math.round(n).toLocaleString("en-GB");
@@ -954,7 +945,7 @@ document.getElementById("headnote").textContent=`Example: Plot ${EX.plot}, a sec
 /* seven reasons */
 const SEVEN=[["Stockport has it all.","Why Stockport","#stockport"],["The North West's new commuter hub.","Why Stockport","#stockport"],["The UK's largest town-centre regeneration.","Why Stockport","#stockport"],["The whole town centre, on foot.","Location","#location"],["Low prices, little supply, quick sales.","The data","#data"],["Rents proven a few minutes away.","Returns","#returns"],["Twenty-nine homes. Secure yours early.","Next steps","#next"]];
 document.getElementById("seven").innerHTML=SEVEN.map(([t,c,h],i)=>`<a class="step" href="${h}" style="text-decoration:none"><div class="n">0${i+1}</div><b>${t}</b><span class="chev" style="color:var(--muted)">${c} →</span></a>`).join("")
- +`<a class="step here" href="#choose" style="text-decoration:none"><div class="n">★</div><b>Prices, floor by floor</b><span class="chev">Choose yours →</span></a>`;
+ +`<a class="step here" href="#choose" style="text-decoration:none"><div class="n">★</div><b>See it in 3D, then choose yours</b><span class="chev">Choose yours →</span></a>`;
 
 /* reviews (Trustpilot, as shown on our other reports) */
 const REVS=[["Recommendation for Brik!","Charlie has been my main point of call throughout and is consistently fantastic to deal with. His knowledge of the area and the regeneration underway is excellent.","Jemma Lewis"],
@@ -997,12 +988,6 @@ function drawGrow(Y){
 drawGrow(5);
 document.querySelectorAll("#yrs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#yrs button").forEach(x=>x.classList.toggle("on",x===b));drawGrow(+b.dataset.y)});
 
-/* price board */
-const FL=["","First","Second","Third","Fourth","Fifth"];
-let pb=`<tr><th>Floor</th><th colspan="6">Apartments · plot, size, price, gross yield</th></tr>`;
-for(let f=5;f>=1;f--){const us=UNITS.filter(u=>u[1]===f);
-  pb+=`<tr><td class="fl">${FL[f]}<small>${f===5?"top floor":"floor "+f}</small></td>`+us.map(u=>{const rent=u[3]===2?1500:1250;return `<td class="${u[3]===2?'two':''}">${fmt(u[5])}<small>Plot ${u[0]} · ${u[3]===2?"2-bed · ":""}${u[4]} sq ft · ${pct(rent*12/u[5])}</small></td>`}).join("")+`</tr>`}
-document.getElementById("pboard").innerHTML=pb;
 
 /* payment timeline */
 const exStage=dep-A.reserve+A.legalEx, compStage=stamp+(A.legal-A.legalEx)+topUp;
